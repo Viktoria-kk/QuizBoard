@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: quizboard-api-viktoria-kk
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npm run seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://quizboard-viktoria-kk.onrender.com
+
+  - type: web
+    name: quizboard-viktoria-kk
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: https://quizboard-api-viktoria-kk.onrender.com/api
+      - key: NEXT_PUBLIC_SOCKET_URL
+        value: https://quizboard-api-viktoria-kk.onrender.com
